@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context-Aware Adaptive Study Planner</title>
+    <meta name="description" content="Dynamically generate personalized study schedules based on context.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i>
+            <span>Study<span class="highlight">Sync</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#tech">Technology</a></li>
+            <li><a href="#info">Info</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Home Page / Hero Section -->
+    <section id="home" class="hero fade-in">
+        <div class="hero-content">
+            <div class="badge">Adaptive Learning Platform</div>
+            <h1>Context-Aware <br> <span class="gradient-text">Adaptive Study Planner</span></h1>
+            <p>Automatically generate personalized study schedules based on your academic context, exam dates, subject difficulty, and real-time progress.</p>
+            <div class="hero-buttons">
+                <a href="#dashboard" class="btn btn-primary">Create Study Plan <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Problem & Objectives) -->
+    <section id="about" class="section bg-light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Adaptive Planning?</h2>
+                <p>Traditional static schedules cannot handle the dynamic nature of student life.</p>
+            </div>
+            
+            <div class="grid cards-grid">
+                <!-- Problem Statement -->
+                <div class="card fade-in delay-1">
+                    <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>The Problem</h3>
+                    <p>Students struggle with organizing schedules. Traditional planners are static, lack personalization, and fail to adapt when workload increases or study sessions are missed, causing stress and poor performance.</p>
+                </div>
+                
+                <!-- Objectives -->
+                <div class="card fade-in delay-2">
+                    <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Our Objectives</h3>
+                    <ul class="styled-list">
+                        <li>Develop adaptive study planner</li>
+                        <li>Automate schedule generation</li>
+                        <li>Track live student progress</li>
+                        <li>Improve overall study efficiency</li>
+                    </ul>
+                </div>
+
+                <!-- Features -->
+                <div class="card fade-in delay-3">
+                    <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Key Features</h3>
+                    <ul class="styled-list">
+                        <li>Adaptive Scheduling algorithm</li>
+                        <li>Visual Progress Tracking</li>
+                        <li>User-friendly responsive interface</li>
+                        <li>Smart Notifications & Deadlines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section dashboard-wrapper">
+        <div class="container">
+            <div class="dashboard-container fade-in">
+                <div class="dashboard-header">
+                    <h2><i class="fa-solid fa-border-all"></i> Planner Dashboard</h2>
+                    <p>Enter your availability and subjects below to generate your adaptive tracking plan.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Left Sidebar: Inputs & Subjects -->
+                    <div class="dashboard-sidebar">
+                        
+                        <div class="panel">
+                            <h3><i class="fa-solid fa-gear"></i> Global Settings</h3>
+                            <div class="form-group">
+                                <label for="dailyHours">Daily Available Study Hours</label>
+                                <input type="number" id="dailyHours" min="1" max="24" value="4">
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <h3><i class="fa-solid fa-book-open"></i> Add Subject</h3>
+                            <form id="subjectForm">
+                                <div class="form-group">
+                                    <label for="subName">Subject Name</label>
+                                    <input type="text" id="subName" placeholder="e.g. Physics" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subDate">Exam Date</label>
+                                    <input type="date" id="subDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="subDiff">Difficulty (1-10)</label>
+                                    <input type="range" id="subDiff" min="1" max="10" value="5" oninput="document.getElementById('diffVal').innerText = this.value">
+                                    <span id="diffVal" class="range-val">5</span>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Add Subject</button>
+                            </form>
+                        </div>
+                        
+                        <div class="panel subjects-list-panel">
+                            <h3><i class="fa-solid fa-list-ol"></i> My Subjects</h3>
+                            <div id="subjectsContainer" class="subjects-container">
+                                <div class="empty-state">No subjects added yet.</div>
+                            </div>
+                            <button id="generateBtn" class="btn btn-secondary btn-block mt-3 hidden">Generate Smart Schedule</button>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Body: Schedule & Tracking -->
+                    <div class="dashboard-main">
+                        <div class="panel highlight-panel">
+                            <div class="panel-header">
+                                <h3><i class="fa-solid fa-calendar-check"></i> Adaptive Study Schedule</h3>
+                                <span id="currentDateDisplay" class="date-badge"></span>
+                            </div>
+                            <div id="scheduleContainer" class="schedule-container">
+                                <div class="empty-state">
+                                    <i class="fa-solid fa-calendar-day big-icon"></i>
+                                    <p>Enter subjects and hours, then click "Generate Smart Schedule" to see your plan.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <h3><i class="fa-solid fa-chart-line"></i> Overall Progress</h3>
+                            <div class="progress-wrapper">
+                                <div class="progress-labels">
+                                    <span>Task Completion</span>
+                                    <span id="overallProgressText">0%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div id="overallProgressBar" class="progress-bar-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Section (Tech Stack, Advantages, Limitations, Future) -->
+    <section id="info" class="section bg-light">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Project Information</h2>
+                <p>Technical details, analysis, and future roadmap.</p>
+            </div>
+
+            <div class="info-grid">
+                <!-- Tech Stack -->
+                <div id="tech" class="info-card fade-in">
+                    <div class="info-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Technology Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tag html">HTML5</span>
+                        <span class="tag css">CSS3</span>
+                        <span class="tag js">JavaScript</span>
+                        <span class="tag php">Python / PHP</span>
+                        <span class="tag db">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Advantages -->
+                <div class="info-card fade-in delay-1">
+                    <div class="info-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+                    <h3>Advantages</h3>
+                    <ul class="styled-list">
+                        <li>Personalized schedules</li>
+                        <li>Improved time management</li>
+                        <li>Reduced academic stress</li>
+                        <li>Automated tracking</li>
+                        <li>Adaptation to changing priorities</li>
+                    </ul>
+                </div>
+
+                <!-- Limitations -->
+                <div class="info-card fade-in delay-2">
+                    <div class="info-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>Limitations</h3>
+                    <ul class="styled-list">
+                        <li>Depends on accurate user input</li>
+                        <li>Requires learning period</li>
+                        <li>Limited calendar app integration</li>
+                    </ul>
+                </div>
+
+                <!-- Future Enhancements -->
+                <div class="info-card fade-in delay-3">
+                    <div class="info-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Future Enhancements</h3>
+                    <ul class="styled-list">
+                        <li>Mobile application version</li>
+                        <li>AI predictive recommendations</li>
+                        <li>Google Calendar Integration</li>
+                        <li>Group study features</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <i class="fa-solid fa-brain"></i> StudySync
+            </div>
+            <p>&copy; 2026 Context-Aware Adaptive Study Planner.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Integration scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
